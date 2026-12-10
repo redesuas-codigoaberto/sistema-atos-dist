@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atos Normativos do SUAS</title>
+  <link rel="icon" href="data:,">
+  <!-- A página da raiz do site: a busca no texto integral logo no alto e os sites de cada subpasta (busca/, consulta/,
+       leitor/, bi/ e grafo/) pela tarefa de quem chega. O estilo e o tema vêm de comum/ (src/style.css e
+       src/app.js, que o esbuild junta em style.css e app.js). -->
+  <link rel="stylesheet" href="fontes/fontes.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // O tema salvo (comum/tema.js, a mesma chave do grafo, do leitor e da consulta) ou o do sistema, antes de a
+    // página aparecer: sem isso, o claro pisca ao abrir.
+    try {
+      const t = localStorage.getItem("atos-snas-grafo:theme");
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="proto-banner" role="note" style="flex: none; padding: 6px 14px; background: #b3261e; color: #fff; font: 700 13px/1.4 system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif; letter-spacing: 0.04em; text-align: center; position: relative; padding-right: 40px; padding-left: 40px;">PROTÓTIPO EM DESENVOLVIMENTO - NÃO USAR<button type="button" aria-label="Fechar o aviso" title="Fechar o aviso" onclick="this.parentNode.remove(); try { sessionStorage.setItem('atos-snas:proto-banner', '1'); } catch {} window.dispatchEvent(new Event('resize'));" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 0 6px; border: 0; background: none; color: inherit; font: 400 18px/1 system-ui, sans-serif; cursor: pointer;">×</button></div>
+  <!-- O aviso fechado fica fechado até o fim da sessão do navegador, em todas as páginas do site; no servidor local
+       (make serve) e no arquivo aberto do disco, ele já começa fechado. -->
+  <script>try { if (location.protocol === "file:" || /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname)
+      || sessionStorage.getItem("atos-snas:proto-banner")) document.querySelector(".proto-banner").remove(); } catch {}</script>
+  <header class="br-header compact">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-logo"></div>
+        <div class="header-actions">
+          <button id="share" class="br-button circle small" type="button" title="Copiar a URL desta página" aria-label="Compartilhar"><i class="fas fa-share-alt" aria-hidden="true"></i></button>
+          <button id="theme-btn" class="br-button circle small" type="button" title="Tema escuro" aria-label="Tema escuro">☾</button>
+        </div>
+      </div>
+      <div class="header-bottom">
+        <div class="header-menu">
+          <img class="header-govbr" src="imagens/govbr.webp" alt="gov.br">
+          <span class="br-divider vertical mx-2"></span>
+          <div class="header-info">
+            <h1 class="header-title">Atos Normativos do SUAS</h1>
+            <div class="header-subtitle">Sistema Único de Assistência Social</div>
+          </div>
+        </div>
+        <nav class="header-nav" aria-label="Sites">
+          <a class="br-button" href="consulta/">Consulta</a>
+          <a class="br-button" href="leitor/">Leitor</a>
+          <a class="br-button" href="bi/">Painel</a>
+          <a class="br-button" href="grafo/">Grafo</a>
+          <a class="br-button" href="busca/">Busca integral</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h2>Busque, leia e analise os atos do Sistema Único de Assistência Social</h2>
+        <p class="lede">Aqui você encontra o texto integral dos atos da Secretaria Nacional de Assistência Social
+          publicados no Diário Oficial da União desde 2004, das resoluções do CNAS desde 1994 e das leis e decretos que
+          esses atos citam.</p>
+
+        <!-- Sem o app.js, o formulário abre a busca vazia; com ele, leva o texto digitado (busca/#ft=…). -->
+        <form id="hero-search" class="hero-search" action="busca/" role="search">
+          <div class="br-input large">
+            <label for="hero-ft">Buscar no texto integral dos atos</label>
+            <input id="hero-ft" type="search" autocomplete="off" spellcheck="false"
+              placeholder="Ex.: acolhimento institucional, &quot;proteção social básica&quot;, refugi*">
+          </div>
+          <button type="submit" class="br-button primary large">Buscar</button>
+        </form>
+        <p class="hint">Use aspas para frases, <code>*</code> para o começo de uma palavra e <code>-</code> para excluir
+          uma palavra.</p>
+        <!-- Preenchido pelo app.js com busca/meta.json; fica escondido se o arquivo não vier. -->
+        <p id="facts" class="facts" hidden></p>
+      </section>
+
+      <section class="tasks" aria-labelledby="tasks-title">
+        <h3 id="tasks-title">O que você precisa fazer?</h3>
+        <div class="task-grid">
+          <a class="br-card task primary fts" href="busca/">
+            <div class="card-content">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <h4>Achar os atos que tratam de um assunto</h4>
+              <p>Busque palavras e frases em qualquer parte do texto e veja os trechos em que elas aparecem.</p>
+              <span class="cta">Abrir a busca integral <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+
+          <a class="br-card task primary query" href="consulta/">
+            <div class="card-content">
+              <i class="fas fa-table" aria-hidden="true"></i>
+              <h4>Listar atos e baixar a lista</h4>
+              <p>Filtre por tipo, tema, órgão e período, escolha as colunas e baixe a tabela em CSV.</p>
+              <span class="cta">Abrir a consulta <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+
+          <a class="br-card task reader" href="leitor/">
+            <div class="card-content">
+              <i class="fas fa-file-alt" aria-hidden="true"></i>
+              <h4>Ler um ato e as referências dele</h4>
+              <p>Leia o texto integral, abra lado a lado os atos citados e veja as alterações que ele faz e as que sofre.</p>
+              <span class="cta">Abrir o leitor <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+
+          <a class="br-card task bi" href="bi/">
+            <div class="card-content">
+              <i class="fas fa-chart-bar" aria-hidden="true"></i>
+              <h4>Ver os números dos atos</h4>
+              <p>Veja os atos por ano, tema e unidade, as portarias, as resoluções da CIT e do CNAS e o CEBAS; cada número leva à lista dos atos.</p>
+              <span class="cta">Abrir o painel <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+
+          <a class="br-card task graph" href="grafo/">
+            <div class="card-content">
+              <i class="fas fa-project-diagram" aria-hidden="true"></i>
+              <h4>Ver as ligações entre os atos</h4>
+              <p>Cada ato é um ponto, e cada citação ou alteração, uma linha. Siga a cadeia de alterações de uma norma.</p>
+              <span class="cta">Abrir o grafo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- O rodapé da Escola do SUAS (redesuas.mds.gov.br/escoladosuas): o logo do gov.br, os sites em maiúsculas, as redes
+         sociais da SNAS e o acesso à informação. -->
+    <footer class="rodape">
+      <div class="container">
+        <img class="rodape-govbr" src="imagens/govbr.webp" alt="gov.br">
+        <ul class="rodape-links">
+          <li><a href="consulta/">Consulta</a></li>
+          <li><a href="leitor/">Leitor</a></li>
+          <li><a href="bi/">Painel</a></li>
+          <li><a href="grafo/">Grafo</a></li>
+          <li><a href="busca/">Busca integral</a></li>
+          <li><a href="bi/#aba=sobre">Sobre os dados</a></li>
+        </ul>
+        <div class="rodape-meio">
+          <div>
+            <h2>Redes sociais</h2>
+            <div class="rodape-redes">
+              <a class="instagram" href="https://www.instagram.com/snas_mds/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" role="img" aria-hidden="true"><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+              <a class="youtube" href="https://www.youtube.com/channel/UC8YkP1rpSiNbyO0psEDB4CQ" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 576 512" role="img" aria-hidden="true"><path fill="currentColor" d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg></a>
+              <a class="blog" href="https://blog.mds.gov.br/redesuas/" aria-label="Blog" target="_blank" rel="noopener"><i class="fas fa-blog" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <a class="rodape-acesso" href="https://www.gov.br/acessoainformacao/pt-br" target="_blank" rel="noopener">
+            <img src="imagens/acesso-informacao.svg" alt="">
+            <span>Acesso à<br>informação</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
