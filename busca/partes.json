@@ -1,0 +1,41 @@
+{
+ "postings": [
+  {
+   "file": "postings/0.parquet",
+   "first": 0,
+   "last": 272959
+  },
+  {
+   "file": "postings/d.parquet",
+   "first": 272960,
+   "last": 293782
+  },
+  {
+   "file": "postings/m.parquet",
+   "first": 293783,
+   "last": 320600
+  }
+ ],
+ "textos": [
+  {
+   "file": "textos/0.bin",
+   "first": 0
+  },
+  {
+   "file": "textos/8192.bin",
+   "first": 8192
+  },
+  {
+   "file": "textos/16384.bin",
+   "first": 16384
+  },
+  {
+   "file": "textos/24576.bin",
+   "first": 24576
+  },
+  {
+   "file": "textos/32768.bin",
+   "first": 32768
+  }
+ ]
+}
